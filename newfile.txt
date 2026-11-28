@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Яблочный пирог · нежный рецепт</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Helvetica Neue', system-ui, sans-serif;
+            background: linear-gradient(145deg, #f8fff8 0%, #e9f5e9 100%);
+            color: #2a4b2a;
+            line-height: 1.6;
+            padding: 1.5rem;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: softAppear 1.2s ease-out;
+        }
+
+        @keyframes softAppear {
+            0% { opacity: 0; transform: scale(0.98); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        .wrapper {
+            max-width: 1100px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 4rem 4rem 3rem 3rem;
+            box-shadow: 0 25px 40px -15px rgba(70, 110, 70, 0.2),
+                        0 0 0 1px rgba(180, 220, 180, 0.3) inset;
+            padding: 2.5rem 2.2rem;
+            transition: box-shadow 0.4s, transform 0.4s;
+            animation: floatIn 1.4s cubic-bezier(0.1, 0.8, 0.2, 1);
+        }
+
+        .wrapper:hover {
+            box-shadow: 0 35px 50px -20px #6b8f6b30, 0 0 0 2px #b1d8b1 inset;
+        }
+
+        @keyframes floatIn {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-size: 3.2rem;
+            font-weight: 400;
+            letter-spacing: -0.02em;
+            color: #1e3a1e;
+            text-align: center;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        h1 span {
+            background: #e2f0e2;
+            padding: 0.25rem 1.4rem;
+            border-radius: 60px;
+            display: inline-block;
+            font-weight: 350;
+            font-size: 2.7rem;
+            line-height: 1.4;
+            box-shadow: 0 6px 14px #cadcca70;
+            transition: all 0.3s;
+        }
+
+        h1 span:hover {
+            background: #d0e8d0;
+            transform: scale(1.02) rotate(-1deg);
+        }
+
+        .subhead {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #5d7e5d;
+            margin-bottom: 2.2rem;
+            border-bottom: 1px dashed #bfdbbf;
+            padding-bottom: 1rem;
+            font-style: italic;
+            transition: letter-spacing 0.4s;
+        }
+
+        .subhead:hover {
+            letter-spacing: 0.5px;
+        }
+
+        .grid-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem 2rem;
+            margin: 2rem 0 1rem;
+        }
+
+        /* левая колонка — рецепт */
+        .recipe-card {
+            background: #ffffffd6;
+            backdrop-filter: blur(4px);
+            border-radius: 40px;
+            padding: 1.8rem 2rem;
+            box-shadow: 0 15px 25px -10px #b7d0b7, 0 0 0 1px #ffffff inset;
+            transition: all 0.3s;
+            animation: slideUp 0.8s ease-out;
+            border: 1px solid #d9eed9;
+        }
+
+        .recipe-card:hover {
+            background: #fffffffa;
+            box-shadow: 0 20px 30px -8px #a8c3a8;
+            transform: translateY(-3px);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            font-size: 2rem;
+            font-weight: 350;
+            color: #1e3a1e;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-left: 8px solid #b1d8b1;
+            padding-left: 1rem;
+        }
+
+        .ingredients {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .ingredients li {
+            padding: 0.55rem 0 0.55rem 2rem;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="%236a9c6a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>') left center no-repeat;
+            background-size: 18px;
+            border-bottom: 1px solid #e1f0e1;
+            transition: all 0.25s;
+            cursor: default;
+        }
+
+        .ingredients li:hover {
+            background-color: #eef9ee;
+            padding-left: 2.5rem;
+            border-radius: 30px;
+            border-bottom-color: transparent;
+        }
+
+        .step-list {
+            list-style: none;
+            counter-reset: step-counter;
+        }
+
+        .step-list li {
+            counter-increment: step-counter;
+            margin-bottom: 1.2rem;
+            padding-left: 2.8rem;
+            position: relative;
+            font-size: 1.05rem;
+            transition: transform 0.2s;
+        }
+
+        .step-list li:hover {
+            transform: translateX(6px);
+            color: #1e3a1e;
+        }
+
+        .step-list li::before {
+            content: counter(step-counter);
+            position: absolute;
+            left: 0;
+            top: 0.2rem;
+            width: 2rem;
+            height: 2rem;
+            background: #daf0da;
+            color: #2a5a2a;
+            font-weight: 500;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            box-shadow: 0 4px 8px #c2ddc2;
+            transition: all 0.3s;
+        }
+
+        .step-list li:hover::before {
+            background: #b9dfb9;
+            box-shadow: 0 6px 12px #a8c8a8;
+            transform: scale(1.1);
+        }
+
+        /* правая колонка — факты */
+        .facts-card {
+            background: #e7f3e7b8;
+            backdrop-filter: blur(4px);
+            border-radius: 40px;
+            padding: 1.8rem 2rem;
+            box-shadow: 0 15px 25px -10px #b7d0b7, 0 0 0 1px #ffffff inset;
+            transition: all 0.3s;
+            border: 1px solid #d0e6d0;
+            animation: slideUp 0.9s ease-out 0.1s both;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .facts-card:hover {
+            background: #e2f2e2ea;
+            box-shadow: 0 20px 30px -8px #a8c3a8;
+            transform: translateY(-3px);
+        }
+
+        .fact-item {
+            background: white;
+            border-radius: 30px;
+            padding: 1.3rem 1.6rem;
+            margin-bottom: 1.3rem;
+            box-shadow: 0 6px 14px #cde2cd60;
+            transition: all 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+            border-left: 6px solid #b1d8b1;
+            cursor: default;
+            animation: fadeInScale 0.6s;
+        }
+
+        .fact-item:hover {
+            border-left-width: 12px;
+            border-left-color: #8fc08f;
+            transform: scale(1.02) translateX(4px);
+            background: #f9fff9;
+            box-shadow: 0 12px 22px #b6d4b6;
+        }
+
+        .fact-item p {
+            font-size: 1.05rem;
+            color: #2f4f2f;
+        }
+
+        .fact-emoji {
+            font-size: 1.8rem;
+            margin-right: 12px;
+            display: inline-block;
+            transition: transform 0.3s;
+        }
+
+        .fact-item:hover .fact-emoji {
+            transform: rotate(8deg) scale(1.2);
+        }
+
+        /* анимация для фактов */
+        @keyframes fadeInScale {
+            0% { opacity: 0; transform: scale(0.96); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        /* блок с дополнительной нежностью — переходы */
+        .butterfly-note {
+            margin-top: 2.2rem;
+            display: flex;
+            justify-content: center;
+            font-size: 0.95rem;
+            color: #688b68;
+            background: #e4f2e480;
+            padding: 0.8rem 2rem;
+            border-radius: 100px;
+            backdrop-filter: blur(4px);
+            transition: all 0.4s;
+            gap: 1rem;
+            flex-wrap: wrap;
+            align-items: center;
+            border: 1px solid #c8e0c8;
+        }
+
+        .butterfly-note:hover {
+            background: #d8eed8;
+            letter-spacing: 0.3px;
+            color: #3b623b;
+            transform: scale(1.01);
+        }
+
+        .butterfly-note span {
+            animation: gentleBob 3s infinite ease-in-out;
+            display: inline-block;
+        }
+
+        @keyframes gentleBob {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .footer-note {
+            text-align: center;
+            margin-top: 2.3rem;
+            font-size: 0.9rem;
+            color: #8aab8a;
+            border-top: 1px dashed #c3ddc3;
+            padding-top: 1.5rem;
+            transition: color 0.3s;
+        }
+
+        .footer-note:hover {
+            color: #4b6e4b;
+        }
+
+        /* кнопка-переходник (анимация) */
+        .btn-transition {
+            display: inline-block;
+            background: transparent;
+            border: 2px solid #b1d8b1;
+            color: #2a5a2a;
+            padding: 0.6rem 2rem;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 400;
+            cursor: pointer;
+            transition: all 0.35s ease;
+            text-decoration: none;
+            margin-top: 1rem;
+            align-self: center;
+            box-shadow: 0 4px 10px #c2ddc260;
+        }
+
+        .btn-transition:hover {
+            background: #c2e0c2;
+            border-color: #8fc08f;
+            box-shadow: 0 12px 20px -5px #a8c3a8;
+            transform: translateY(-3px) scale(1.02);
+            color: #1e3a1e;
+        }
+
+        .btn-transition:active {
+            transform: translateY(1px);
+            box-shadow: 0 4px 8px #b1d0b1;
+        }
+
+        /* адаптив */
+        @media (max-width: 800px) {
+            .grid-layout {
+                grid-template-columns: 1fr;
+                gap: 1.8rem;
+            }
+            .wrapper {
+                padding: 1.8rem 1.2rem;
+                border-radius: 2.5rem;
+            }
+            h1 {
+                font-size: 2.4rem;
+                flex-wrap: wrap;
+            }
+            h1 span {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 0.8rem;
+            }
+            h2 {
+                font-size: 1.6rem;
+            }
+            .fact-item {
+                padding: 1rem 1.2rem;
+            }
+        }
+
+        /* маленькие декоративные элементы */
+        .leaf-divider {
+            height: 30px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 20" width="100" height="20"><path d="M10,10 Q30,2 50,10 T90,10" stroke="%23b1d8b1" stroke-width="2" fill="none" stroke-dasharray="4 4"/></svg>') repeat-x center;
+            opacity: 0.7;
+            margin: 0.5rem 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <h1>
+            <span>🍏 яблочный пирог 🍏</span>
+        </h1>
+        <div class="subhead">нежный · зелено-белый · с любовью</div>
+
+        <div class="grid-layout">
+            <!-- ЛЕВАЯ КОЛОНКА: РЕЦЕПТ -->
+            <div class="recipe-card">
+                <h2>📖 рецепт</h2>
+                <ul class="ingredients">
+                    <li>3 крупных яблока (антоновка или голден)</li>
+                    <li>200 г муки (можно в/с)</li>
+                    <li>150 г сливочного масла (комнатной температуры)</li>
+                    <li>120 г сахара + 1 ст.л. для посыпки</li>
+                    <li>2 яйца</li>
+                    <li>1 ч.л. разрыхлителя</li>
+                    <li>1/2 ч.л. корицы (по желанию)</li>
+                    <li>щепотка соли</li>
+                    <li>1 ст.л. лимонного сока</li>
+                </ul>
+
+                <h2 style="margin-top: 1rem;">👩‍🍳 шаги</h2>
+                <ol class="step-list">
+                    <li>Яблоки очистить, нарезать тонкими ломтиками, сбрызнуть лимонным соком.</li>
+                    <li>Мягкое масло взбить с сахаром до пышности, по одному добавить яйца.</li>
+                    <li>Всыпать муку с разрыхлителем и солью, замесить нежное тесто.</li>
+                    <li>Форму смазать маслом, выложить половину теста, затем яблоки и остальное тесто.</li>
+                    <li>Сверху посыпать сахаром и корицей. Выпекать 40–45 минут при 180°C.</li>
+                    <li>Дать пирогу остыть, украсить листиком мяты. Приятного чаепития!</li>
+                </ol>
+                <div style="text-align: center;">
+                    <a href="#" class="btn-transition" onclick="event.preventDefault(); this.textContent='🍰 уже скоро!'; this.style.background='#c2e0c2'; setTimeout(()=>{this.textContent='🍏 испечь снова'; this.style.background='transparent';}, 2000);">
+                        🍏 хочу попробовать
+                    </a>
+                </div>
+            </div>
+
+            <!-- ПРАВАЯ КОЛОНКА: ФАКТЫ -->
+            <div class="facts-card">
+                <h2>✨ интересные факты</h2>
+                <div class="fact-item">
+                    <p><span class="fact-emoji">🍎</span> Яблочный пирог — один из старейших десертов: первые рецепты появились в Англии ещё в XIV веке. Правда, тогда сахар был роскошью, и пирог считался праздничным блюдом.</p>
+                </div>
+                <div class="fact-item">
+                    <p><span class="fact-emoji">🌿</span> Зелёные яблоки (например, гренни смит) содержат больше пектина, поэтому начинка получается более плотной и не растекается. Идеально для пирога!</p>
+                </div>
+                <div class="fact-item">
+                    <p><span class="fact-emoji">🥧</span> В американской культуре «American as apple pie» — выражение, означающее «истинно американский». Но родина пирога — Европа, а рецепт привезли колонисты.</p>
+                </div>
+                <div class="fact-item">
+                    <p><span class="fact-emoji">🍃</span> Нежный зелёный цвет в оформлении не случаен: яблоневые листья и мята традиционно украшают пирог, а зелёный успокаивает и настраивает на уютное чаепитие.</p>
+                </div>
+                <!-- мини-переходник с анимацией -->
+                <div class="butterfly-note">
+                    <span>🦋</span> плавные переходы и анимации вдохновлены весенним садом <span>🌱</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="leaf-divider"></div>
+
+        <div class="footer-note">
+            ⏤  нежный пирог с зелеными акцентами · каждый кусочек — маленький праздник  ⏤
+        </div>
+    </div>
+
+    <!-- небольшая анимация при наведении на факты (дополнительный переход) -->
+    <script>
+        // Дополнительный эффект для фактов: плавное появление при загрузке
+        (function() {
+            const facts = document.querySelectorAll('.fact-item');
+            facts.forEach((fact, index) => {
+                fact.style.animationDelay = `${index * 0.1}s`;
+            });
+        })();
+    </script>
+</body>
+</html>
